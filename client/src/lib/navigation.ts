@@ -12,7 +12,8 @@ export const SETTINGS_SECTIONS = ['profile', 'twoFactor', 'platforms'] as const;
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
 export function isSettingsSection(value: string | null): value is SettingsSection {
-  return SETTINGS_SECTIONS.some((section) => section === value);
+  const sections: readonly (string | null)[] = SETTINGS_SECTIONS;
+  return sections.includes(value);
 }
 
 /** Adresse d'une rubrique des réglages, pour y mener depuis ailleurs (ex. plateformes depuis la vente). */
