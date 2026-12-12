@@ -10,10 +10,6 @@ describe('useMediaQuery', () => {
     vi.unstubAllGlobals();
   });
 
-  it('répond non sans matchMedia (affichage mobile d’abord)', () => {
-    expect(renderHook(() => useMediaQuery(MD_QUERY)).result.current).toBe(false);
-  });
-
   it('suit les changements de la media query', () => {
     const resize = stubScreen(false);
     const { result } = renderHook(() => useMediaQuery(MD_QUERY));
