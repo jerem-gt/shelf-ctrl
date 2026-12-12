@@ -10,5 +10,4 @@ data/
 .env.local
 .DS_Store
 /.idea/
-/.claude/
-/.husky/
+/.claude/settings.local.json
