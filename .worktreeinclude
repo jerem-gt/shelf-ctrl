@@ -1,0 +1,3 @@
+server/.env
+.claude/settings.local.json
+server/data
