@@ -30,13 +30,14 @@ export function fakeIgdb(games: unknown = [ODYSSEY], statuses: number[] = []) {
   const fetchFn: FetchFn = (input, init) => {
     const url = input instanceof Request ? input.url : input.toString();
     calls.push({ url, init });
-    if (url.startsWith('https://id.twitch.tv')) {
+    const { host } = new URL(url);
+    if (host === 'id.twitch.tv') {
       tokens++;
       return Promise.resolve(
         new Response(JSON.stringify({ access_token: `jeton-${tokens}`, expires_in: 3600 })),
       );
     }
-    if (url.startsWith('https://images.igdb.com')) {
+    if (host === 'images.igdb.com') {
       return Promise.resolve(
         new Response(Buffer.from('image'), { headers: { 'content-type': 'image/jpeg' } }),
       );
