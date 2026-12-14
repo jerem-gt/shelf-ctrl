@@ -18,7 +18,7 @@ jobs:
   # CI, Sonar, release, image Docker et ménage : workflow commun à cash-ctrl et shelf-ctrl.
   # Même tag que la devDependency @jerem-gt/ctrl-shared (package.json).
   app:
-    uses: jerem-gt/ctrl-shared/.github/workflows/app.yml@5ea68280c1e4c6b716b20a4af7cef74b74c290b5 # v1.9.5
+    uses: jerem-gt/ctrl-shared/.github/workflows/app.yml@101afef3fca8d6153c8e855527ef833bebfff9ae # v1.9.6
     # Maximum accordé au workflow commun ; chacun de ses jobs n'en demande qu'une partie
     permissions:
       contents: write
