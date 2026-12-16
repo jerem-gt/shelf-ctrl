@@ -1,4 +1,11 @@
 {
   "extends": ["github>jerem-gt/ctrl-shared"],
-  "baseBranchPatterns": ["develop"]
+  "baseBranchPatterns": ["develop"],
+  "packageRules": [
+    {
+      "description": "jsdom 31.3 casse l'envoi d'un Blob par fetch sous Vitest 5.1 (https://github.com/vitest-dev/vitest/issues/12288) : jsdom reste en ~31.2 et monte avec Vitest. La PR de ce groupe reste rouge jusqu'au correctif, puis passe et s'automerge ; retirer alors cette règle et repasser jsdom en ^.",
+      "matchPackageNames": ["jsdom", "vitest", "@vitest/**"],
+      "groupName": "vitest + jsdom"
+    }
+  ]
 }
